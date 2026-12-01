@@ -370,7 +370,7 @@ export function ExceptionsPanel({
             <form action={deleteScheduleExceptionAction}>
               <input type="hidden" name="id" value={exception.id} />
               <input type="hidden" name="locationId" value={locationId} />
-              <button className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-bold text-[#932f3a] hover:underline hover:underline-offset-4" type="submit">
+              <button className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-semibold text-[#932f3a] hover:underline hover:underline-offset-4" type="submit">
                 <Trash2 size={14} aria-hidden="true" /> Eliminar
               </button>
             </form>
@@ -399,7 +399,7 @@ export function ExceptionsPanel({
             <form action={deleteProfessionalBlockAction}>
               <input type="hidden" name="id" value={block.id} />
               <input type="hidden" name="locationId" value={locationId} />
-              <button className="inline-flex min-h-10 items-center gap-1 px-2 text-xs font-bold text-[#932f3a] hover:underline hover:underline-offset-4" type="submit">
+              <button className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-semibold text-[#932f3a] hover:underline hover:underline-offset-4" type="submit">
                 <Trash2 size={14} aria-hidden="true" /> Eliminar
               </button>
             </form>

@@ -1085,6 +1085,131 @@
 }
 
 /* Horarios */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.schedule-scope-list,
+.schedule-editor-column,
+.schedule-editor-column > * {
+  min-width: 0;
+}
+
+.schedule-editor-column .panel-editor {
+  position: static;
+  padding: 22px;
+}
+
+.schedule-view-tabs .schedule-tab,
+.schedule-location-tabs .schedule-location-tab {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+
+.schedule-location-tabs .schedule-location-tab {
+  min-width: min(150px, 100%);
+}
+
+.panel-schedule,
+.panel-day,
+.panel-day-times,
+.panel-time-row,
+.panel-time-field {
+  min-width: 0;
+}
+
+.panel-time-field input {
+  font-size: 16px;
+}
+
+.panel-day-name {
+  overflow-wrap: anywhere;
+}
+
+.panel-scope > span:first-child,
+.panel-scope strong,
+.panel-scope small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.panel-scope-state {
+  max-width: 38%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .schedule-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .schedule-view-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule-tab {
+    padding-inline: 10px;
+    font-size: .8125rem;
+  }
+
+  .schedule-location-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule-location-tabs .schedule-location-tab {
+    min-width: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .schedule-editor-column .panel-editor {
+    padding: 16px;
+  }
+
+  .panel-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px;
+  }
+
+  .panel-day-name {
+    padding-top: 0;
+  }
+
+  .panel-time-row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 44px;
+    gap: 4px;
+  }
+
+  .panel-time-row input {
+    padding-inline: 4px;
+    font-size: 16px;
+  }
+
+  .panel-time-sep {
+    margin-top: 20px;
+  }
+
+  .panel-schedule-tools {
+    align-items: flex-start;
+  }
+
+  .panel-schedule-tools > * {
+    max-width: 100%;
+  }
+}
+
 /* Página pública */
 /* Configuración */
 .panel-config-grid {
@@ -1302,17 +1427,20 @@
     gap: 26px;
   }
 
+  .schedule-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
   .panel-split > aside {
     order: -1;
     width: 100%;
   }
 
-  .panel-split-horarios > aside {
+  .schedule-layout > .schedule-editor-column {
     order: 0;
-  }
-
-  .panel-split-horarios.is-focused > aside {
-    order: -1;
+    width: 100%;
   }
 
   .panel-split > aside:has(.panel-editor-empty) {
@@ -1408,6 +1536,31 @@
 
   .panel-form-actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .panel-time-row {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: stretch;
+  }
+
+  .panel-time-row .panel-time-sep { display: none; }
+
+  .panel-time-row .panel-time-field:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .panel-time-row .panel-time-field:last-of-type {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .panel-time-row .panel-time-remove {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 

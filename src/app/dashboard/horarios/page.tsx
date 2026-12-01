@@ -60,32 +60,32 @@ export default async function HorariosPage({ searchParams }: {
     {params.eliminado === '1' && <PanelNotice>La excepción se eliminó.</PanelNotice>}
     {params.bloqueEliminado === '1' && <PanelNotice>El bloqueo se eliminó.</PanelNotice>}
 
-    <nav className="panel-tabs mb-3 flex gap-2 overflow-x-auto border-b border-[#dde3eb] pb-2 [scrollbar-width:thin] max-[600px]:grid max-[600px]:grid-cols-2 max-[600px]:overflow-visible" aria-label="Vista de horarios">
+    <nav className="panel-tabs schedule-view-tabs mb-4 flex flex-wrap gap-2 border-b border-[#dde3eb] pb-2" aria-label="Vista de horarios">
       <Link
         href={`/dashboard/horarios?sede=${selectedLocation.id}&vista=horarios`}
         aria-current={vista === 'horarios' ? 'page' : undefined}
-        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded border border-transparent px-3 py-[7px] text-[.8125rem] leading-[1.15] font-semibold whitespace-nowrap text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=page]:border-[#c1cad6] aria-[current=page]:bg-white aria-[current=page]:text-[#1b2839] max-[600px]:border-[#dde3eb]"
+        className="schedule-tab inline-flex min-h-11 items-center justify-center rounded border border-transparent px-3 py-2 text-sm leading-snug font-semibold text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=page]:border-[#c1cad6] aria-[current=page]:bg-white aria-[current=page]:text-[#1b2839]"
       >
         Horarios semanales
       </Link>
       <Link
         href={`/dashboard/horarios?sede=${selectedLocation.id}&vista=excepciones`}
         aria-current={vista === 'excepciones' ? 'page' : undefined}
-        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded border border-transparent px-3 py-[7px] text-[.8125rem] leading-[1.15] font-semibold whitespace-nowrap text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=page]:border-[#c1cad6] aria-[current=page]:bg-white aria-[current=page]:text-[#1b2839] max-[600px]:border-[#dde3eb]"
+        className="schedule-tab inline-flex min-h-11 items-center justify-center rounded border border-transparent px-3 py-2 text-sm leading-snug font-semibold text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=page]:border-[#c1cad6] aria-[current=page]:bg-white aria-[current=page]:text-[#1b2839]"
       >
         Excepciones y bloqueos
       </Link>
     </nav>
 
-     <nav className="panel-tabs mb-5 flex gap-2 overflow-x-auto border-b border-[#dde3eb] pb-2 [scrollbar-width:thin] max-[600px]:grid max-[600px]:grid-cols-2 max-[600px]:overflow-visible" aria-label="Sedes">
+     <nav className="panel-tabs schedule-location-tabs mb-6 flex flex-wrap gap-2 border-b border-[#dde3eb] pb-3" aria-label="Sedes">
       {data.locations.map(location => <Link
         key={location.id}
         href={`/dashboard/horarios?sede=${location.id}&vista=${vista}`}
          aria-current={location.id === selectedLocation.id ? 'true' : undefined}
-          className="inline-flex min-h-11 shrink-0 flex-col items-start justify-center rounded border border-transparent px-3 py-[7px] text-[.8125rem] leading-[1.15] font-semibold whitespace-nowrap text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=true]:border-[#c1cad6] aria-[current=true]:bg-white aria-[current=true]:text-[#1b2839] max-[600px]:items-center max-[600px]:border-[#dde3eb] max-[600px]:text-center max-[600px]:whitespace-normal max-[600px]:aria-[current=true]:border-[#1b2839]"
+           className="schedule-location-tab inline-flex min-h-11 min-w-0 flex-col items-start justify-center rounded border border-transparent px-3 py-2 text-sm leading-snug font-semibold text-[#56657a] no-underline hover:bg-[#e9edf3] hover:text-[#1b2839] aria-[current=true]:border-[#c1cad6] aria-[current=true]:bg-white aria-[current=true]:text-[#1b2839]"
       >
         {location.name}
-         <span className="panel-tab-state mt-[3px] block text-[.625rem] font-bold tracking-[.05em] text-[#56657a] uppercase">{data.coverage[location.id] ? 'Con horario' : 'Sin horario'}</span>
+          <span className="panel-tab-state mt-1 block text-xs font-medium text-[#56657a]">{data.coverage[location.id] ? 'Con horario' : 'Sin horario'}</span>
       </Link>)}
     </nav>
 
@@ -97,8 +97,8 @@ export default async function HorariosPage({ searchParams }: {
       exceptions={data.exceptions}
       blocks={data.blocks}
       professionals={data.professionals.map(professional => ({ id: professional.id, name: professional.displayName }))}
-    /> : <div className={`panel-split panel-split-wide panel-split-horarios grid grid-cols-[minmax(0,1fr)_minmax(340px,390px)] items-start gap-8 max-[1100px]:grid-cols-1${scopeSelected ? ' is-focused' : ''}`}>
-      <section aria-label={`Horarios de ${selectedLocation.name}`} className="panel-list min-w-0 rounded border border-[#dde3eb] bg-white p-4">
+    /> : <div className={`panel-split panel-split-wide panel-split-horarios schedule-layout${scopeSelected ? ' is-focused' : ''}`}>
+      <section aria-label={`Seleccionar horario de ${selectedLocation.name}`} className="panel-list schedule-scope-list min-w-0 rounded border border-[#dde3eb] bg-white p-4">
          <p className="panel-list-summary border-b border-[#dde3eb] bg-[#f8fafc] px-5 py-3 text-xs text-[#56657a]">{selectedLocation.addressText || selectedLocation.name}</p>
 
         <Link
@@ -132,7 +132,7 @@ export default async function HorariosPage({ searchParams }: {
         })}
       </section>
 
-      <aside aria-label="Editor de horario">
+       <aside aria-label="Editor de horario" className="schedule-editor-column">
         <div className="panel-editor rounded border border-[#dde3eb] bg-white p-6 max-[600px]:p-[18px]">
           <div className="panel-editor-head flex items-center justify-between gap-4 border-b border-[#dde3eb] pb-4">
             <div>
