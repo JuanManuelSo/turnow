@@ -517,7 +517,7 @@ export function PublicBookingWizard({
       <input type="hidden" name="customerEmail" value={email} />
       <input type="hidden" name="customerPhone" value={phone} />
 
-      <div className="grid grid-cols-[minmax(0,1fr)_300px] items-start gap-20 py-4 max-[1100px]:grid-cols-[minmax(0,1fr)_270px] max-[1100px]:gap-10 max-[900px]:mx-auto max-[900px]:max-w-[680px] max-[900px]:grid-cols-1 max-[900px]:pb-10">
+      <div className="grid grid-cols-[minmax(0,1fr)_300px] items-start gap-20 py-4 max-[1100px]:grid-cols-[minmax(0,1fr)_270px] max-[1100px]:gap-10 max-[900px]:mx-auto max-[900px]:max-w-[680px] max-[900px]:grid-cols-1 max-[900px]:py-0">
         <div className="min-w-0">
           <button
             type="button"
@@ -787,7 +787,7 @@ export function PublicBookingWizard({
                     max={maxDate}
                     value={date}
                     onChange={(event) => changeDate(event.currentTarget.value)}
-                    className="min-h-11 w-[150px] px-2 text-sm max-[600px]:min-h-[52px] max-[600px]:w-full max-[600px]:px-3 max-[600px]:text-base"
+                    className="min-h-11 w-[150px] min-w-0 max-w-full px-2 text-sm max-[600px]:min-h-[56px] max-[600px]:w-full max-[600px]:px-3 max-[600px]:text-base"
                   />
                 </label>
               </div>
@@ -1117,12 +1117,12 @@ export function PublicBookingWizard({
             </p>
           )}
 
-          <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5 max-[600px]:sticky max-[600px]:bottom-0 max-[600px]:z-20 max-[600px]:mx-[-20px] max-[600px]:mt-6 max-[600px]:grid max-[600px]:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] max-[600px]:items-center max-[600px]:gap-3 max-[600px]:border-t-[#dce2eb] max-[600px]:bg-[#f8f9fc]/95 max-[600px]:px-5 max-[600px]:pt-3 max-[600px]:pb-[calc(12px_+_env(safe-area-inset-bottom))] max-[600px]:shadow-[0_-8px_22px_#142b4912] max-[600px]:backdrop-blur-md max-[360px]:mx-[-16px] max-[360px]:px-4">
-            <div className={`flex min-w-0 items-center${currentStep === 0 ? " max-[600px]:hidden" : ""}`}>
+          <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5 max-[600px]:sticky max-[600px]:bottom-0 max-[600px]:z-20 max-[600px]:mx-[-20px] max-[600px]:mt-6 max-[600px]:flex max-[600px]:justify-between max-[600px]:gap-3 max-[600px]:border-t-[#dce2eb] max-[600px]:bg-[#f8f9fc]/95 max-[600px]:px-5 max-[600px]:pt-3 max-[600px]:pb-[calc(12px_+_env(safe-area-inset-bottom))] max-[600px]:shadow-[0_-8px_22px_#142b4912] max-[600px]:backdrop-blur-md max-[360px]:mx-[-16px] max-[360px]:px-4">
+            <div className={`flex min-w-0 items-center${currentStep === 0 ? " max-[600px]:hidden" : " max-[600px]:w-[calc(50%_-_6px)]"}`}>
               {currentStep > 0 && (
                 <Button
                   variant="secondary"
-                  className="min-h-12 w-full shrink-0 px-3 max-[360px]:px-2.5"
+                  className="shrink-0 px-3 max-[600px]:min-h-12 max-[600px]:w-full max-[360px]:px-2.5"
                   aria-label={`Volver al paso ${currentStep}: ${steps[currentStep - 1]}`}
                   onClick={() => goToStep(currentStep - 1)}
                 >
@@ -1132,12 +1132,12 @@ export function PublicBookingWizard({
               )}
             </div>
             {currentStep < steps.length - 1 ? (
-              <Button key={currentStep} className={`min-h-12 w-full${currentStep === 0 ? " max-[600px]:col-span-2" : ""}`} onClick={next}>
+              <Button key={currentStep} className={`max-[600px]:min-h-12 max-[600px]:w-full${currentStep === 0 ? "" : " max-[600px]:w-[calc(50%_-_6px)]"}`} onClick={next}>
                 Continuar
                 <ArrowRight size={17} />
               </Button>
             ) : (
-              <Button type="submit" className="min-h-12 w-full" disabled={pending}>
+              <Button type="submit" className="max-[600px]:min-h-12 max-[600px]:w-[calc(50%_-_6px)]" disabled={pending}>
                 {pending ? "Confirmando…" : "Confirmar turno"}
                 <Check size={18} />
               </Button>

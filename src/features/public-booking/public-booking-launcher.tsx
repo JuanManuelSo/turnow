@@ -181,7 +181,7 @@ export function BookingProvider({
         <section
           id="reservar"
           style={bookingStyle}
-          className="min-h-[calc(100svh-88px)] scroll-mt-8 bg-[var(--pb-page-background)] px-[clamp(20px,5vw,72px)] py-[clamp(28px,4vw,48px)] max-[600px]:px-5 max-[600px]:py-6"
+          className="min-h-[calc(100svh-88px)] scroll-mt-8 bg-[var(--pb-page-background)] px-[clamp(20px,5vw,72px)] py-[clamp(28px,4vw,48px)] max-[600px]:px-5 max-[600px]:pt-6 max-[600px]:pb-0"
           aria-label="Reserva de turno"
         >
           <div className="mx-auto w-full max-w-[1180px]">
