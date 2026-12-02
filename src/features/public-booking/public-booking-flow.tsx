@@ -467,12 +467,11 @@ export function PublicBookingPage({
             ))}
           </ul>
         </section>
+        <PublicPageFooter
+          businessName={businessName}
+          isReferenceBusiness={isReferenceBusiness}
+        />
       </BookingProvider>
-
-      <PublicPageFooter
-        businessName={businessName}
-        isReferenceBusiness={isReferenceBusiness}
-      />
     </main>
   );
 }
